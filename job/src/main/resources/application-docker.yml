@@ -1,0 +1,94 @@
+job-service:
+  url: http://job:8082
+company-service:
+  url: http://company:8081
+review-service:
+  url: http://review:8083
+
+spring:
+  application:
+    name: job-service
+  datasource:
+    url: jdbc:postgresql://postgres:5432/job
+    username: sahil
+    password: sahil
+  jpa:
+    database: POSTGRESQL
+    #    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://eureka-server:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+#    hostname: localhost
+    prefer-ip-address: true
+
+
+#Zipkin and actuator
+management:
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: health, circuitbreakers
+  endpoint:
+    health:
+      show-details: always
+  #  circuitbreaker configurations
+  health:
+    circuitbreakers:
+      enabled: true
+
+
+#resilience4j
+resilience4j:
+  circuitbreaker:
+    instances:
+      companyBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        waitDurationInOpenState: 10s
+        failureRateThreshold: 50
+        register-health-indicator: true
+        automatic-transition-from-open-to-half-open-enabled: true
+        sliding-window-type: COUNT_BASED
+        max-attempts: 5
+        wait-duration: 2s
+  ratelimiter:
+    instances:
+      companyBreaker:
+        timeout-duration: 0
+        limit-refresh-period: 4
+        limit-for-period: 2
+
+
+
+
+#spring:
+#  application:
+#    name:jobMicroService
+#  datasource:
+#    url: jdbc:h2:mem:testdb
+#    driver-class-name: org.h2.Driver
+#    username: sahil
+#    password: sahil
+#  h2:
+#    console:
+#      enabled: true
+#      path: /h2-console

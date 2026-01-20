@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: eureka-server
+
+server:
+  port: 8761
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+
+#    PS D:\projects\java\Job application project\eureka> docker login
+#    Authenticating with existing credentials...
+#    Login Succeeded
+#    PS D:\projects\java\Job application project\eureka> docker info | findstr "Username"
+#    WARNING: No blkio throttle.read_bps_device support
+#    WARNING: No blkio throttle.write_bps_device support
+#    WARNING: No blkio throttle.read_iops_device support
+#    WARNING: No blkio throttle.write_iops_device support
+#    WARNING: daemon is not using the default seccomp profile
+#    PS D:\projects\java\Job application project\eureka> ./mvnw spring-boot:build-image "-Dspring-boot.build-image.imageName=sahildhasalsd/eureka-server"

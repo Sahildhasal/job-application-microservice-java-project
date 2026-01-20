@@ -1,0 +1,45 @@
+job-service:
+  url: http://localhost:8082
+company-service:
+  url: http://localhost:8081
+review-service:
+  url: http://localhost:8083
+
+spring:
+  application:
+    name: review-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/review
+    username: sahil
+    password: sahil
+  jpa:
+    database: POSTGRESQL
+    #    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+
+
+#Zipkin
+management:
+  tracing:
+    sampling:
+      probability: 1.0
